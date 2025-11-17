@@ -1,0 +1,5 @@
+{
+  "task-management": "http://localhost:4201/remoteEntry.json",
+  "workflow-builder": "http://localhost:4202/remoteEntry.json",
+  "analytics-dashboard": "http://localhost:4203/remoteEntry.json"
+}

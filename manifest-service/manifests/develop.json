@@ -1,0 +1,25 @@
+{
+  "mfes": [
+    {
+      "name": "task-management",
+      "url": "http://localhost:4201",
+      "route": "tasks",
+      "displayName": "Tasks",
+      "exposedModule": "./Module"
+    },
+    {
+      "name": "workflow-builder",
+      "url": "http://localhost:4202",
+      "route": "workflows",
+      "displayName": "Workflows",
+      "exposedModule": "./Module"
+    },
+    {
+      "name": "analytics-dashboard",
+      "url": "http://localhost:4203",
+      "route": "analytics",
+      "displayName": "Analytics",
+      "exposedModule": "./Module"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+import { Routes } from '@angular/router';
+import { HomeComponent } from './components/home/home.component';
+
+export const routes: Routes = [
+  {
+    path: '',
+    component: HomeComponent,
+  },
+  // MFE routes will be dynamically added by MfeLoaderService
+  {
+    path: '**',
+    redirectTo: '',
+  },
+];

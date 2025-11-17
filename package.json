@@ -1,0 +1,47 @@
+{
+  "name": "mfe-poc-ecosystem",
+  "version": "1.0.0",
+  "description": "Micro-Frontend POC Ecosystem - Root workspace management",
+  "private": true,
+  "scripts": {
+    "clean": "npm run clean:shell && npm run clean:manifest && npm run clean:task && npm run clean:workflow && npm run clean:analytics",
+    "clean:shell": "cd mfe-shell && rm -rf node_modules package-lock.json dist",
+    "clean:manifest": "cd manifest-service && rm -rf node_modules package-lock.json dist",
+    "clean:task": "cd mfe-task-management && rm -rf node_modules package-lock.json dist",
+    "clean:workflow": "cd mfe-workflow && rm -rf node_modules package-lock.json dist",
+    "clean:analytics": "cd mfe-analytics && rm -rf node_modules package-lock.json dist",
+    "install:all": "npm run install:manifest && npm run install:shell && npm run install:task && npm run install:workflow && npm run install:analytics",
+    "install:manifest": "cd manifest-service && npm install",
+    "install:shell": "cd mfe-shell && npm install",
+    "install:task": "cd mfe-task-management && npm install",
+    "install:workflow": "cd mfe-workflow && npm install",
+    "install:analytics": "cd mfe-analytics && npm install",
+    "build": "npm run build:manifest && npm run build:shell && npm run build:task && npm run build:workflow && npm run build:analytics",
+    "build:manifest": "cd manifest-service && npm run build",
+    "build:shell": "cd mfe-shell && npm run build",
+    "build:task": "cd mfe-task-management && npm run build",
+    "build:workflow": "cd mfe-workflow && npm run build",
+    "build:analytics": "cd mfe-analytics && npm run build",
+    "start": "concurrently -n \"manifest,shell,task,workflow,analytics\" -c \"green,blue,yellow,magenta,cyan\" \"npm run start:manifest\" \"npm run start:shell\" \"npm run start:task\" \"npm run start:workflow\" \"npm run start:analytics\"",
+    "start:manifest": "cd manifest-service && npm run dev",
+    "start:shell": "cd mfe-shell && npm run serve:dev",
+    "start:task": "cd mfe-task-management && npm run serve:dev",
+    "start:workflow": "cd mfe-workflow && npm run serve:dev",
+    "start:analytics": "cd mfe-analytics && npm run serve:dev",
+    "dev": "npm run start",
+    "setup": "npm run clean && npm run install:all",
+    "fresh-start": "npm run setup && npm run start"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  },
+  "keywords": [
+    "micro-frontend",
+    "mfe",
+    "angular",
+    "native-federation",
+    "poc"
+  ],
+  "author": "",
+  "license": "ISC"
+}
